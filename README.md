@@ -609,6 +609,73 @@ Introduce secure payment support for premium services.
 
 ---
 
+## Features
+
+### Authentication & Authorization
+- User authentication
+- JWT-based authorization
+- Role-based access control
+- Employer and Job Seeker roles
+
+### Job Management
+- Create job posts
+- Get all jobs
+- Get job by ID
+- Update job posts
+- Patch job posts
+- Delete job posts
+- Admin can delete all jobs
+- Pagination for job listing
+- Monthly job posting limit
+
+### Job Posting Limits
+- Free Employer: 3 job posts per month
+- Paid Employer: 15 job posts per month
+- Active subscription is checked before creating a job
+- Monthly job posting count is tracked per employer
+
+### Subscription & Plans
+- Create subscription plans
+- Get plan by ID
+- Get all plans
+- Update plans
+- Delete plans
+- Create user subscriptions
+- Get subscription by user
+- Get active subscription
+- Update subscription
+- Delete subscription
+
+### Payment
+- Payment records
+- Transaction ID tracking
+- Payment status tracking
+- Payment initialization
+- Payment verification
+- Payment amount verification
+- Payment currency verification
+- Duplicate payment protection
+
+### SSLCommerz Integration
+- SSLCommerz Sandbox integration
+- Payment session initialization
+- Transaction ID generation
+- Payment validation
+- Sandbox Payment URL generation
+- Subscription activation after successful payment
+
+
+## Tested
+
+- Employer login
+- Plan creation
+- Subscription creation
+- Payment initialization
+- SSLCommerz Sandbox integration
+- Payment URL generation
+- Free job posting limit
+- Paid subscription job posting limit
+
 # Future Goal
 
 The goal of this project is to become a fully production-ready backend by following modern backend engineering practices, including:
