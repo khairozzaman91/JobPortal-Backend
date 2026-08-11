@@ -20,12 +20,21 @@ type DBConfig struct {
 	EnableSSLMODE bool
 }
 
+type SSLCommerzConfig struct {
+	StoreID       string
+	StoreKey      string
+	InitURL       string
+	ValidationURL string
+}
+
 type Config struct {
 	ServiceName string
 	Version     string
 	HTTPPort    int
 	JWTSecret   string
-	DB          *DBConfig
+
+	DB         *DBConfig
+	SSLCommerz *SSLCommerzConfig
 }
 
 func load() {
@@ -35,6 +44,7 @@ func load() {
 		log.Fatal("Error loading .env file")
 	}
 
+	// Service
 	service := os.Getenv("SERVICENAME")
 	if service == "" {
 		log.Fatal("Service name is required")
@@ -55,11 +65,13 @@ func load() {
 		log.Fatal("Invalid HTTP port")
 	}
 
+	// JWT
 	jwtSecret := os.Getenv("JWT_SECRET_KEY")
 	if jwtSecret == "" {
 		log.Fatal("JWT_SECRET_KEY is required")
 	}
 
+	// Database
 	dbHost := os.Getenv("HOST")
 	if dbHost == "" {
 		log.Fatal("DB Host is required")
@@ -105,12 +117,22 @@ func load() {
 		EnableSSLMODE: enableSSLMODE,
 	}
 
+	// SSLCommerz
+	sslCommerzConfig := &SSLCommerzConfig{
+		StoreID:       os.Getenv("SSLCOMMERZ_STORE_ID"),
+		StoreKey:      os.Getenv("SSLCOMMERZ_STORE_KEY"),
+		InitURL:       os.Getenv("SSLCOMMERZ_INIT_URL"),
+		ValidationURL: os.Getenv("SSLCOMMERZ_VALIDATION_URL"),
+	}
+
 	configuration = &Config{
 		ServiceName: service,
 		Version:     version,
 		HTTPPort:    int(httpPort),
 		JWTSecret:   jwtSecret,
-		DB:          dbConfig,
+
+		DB:         dbConfig,
+		SSLCommerz: sslCommerzConfig,
 	}
 }
 

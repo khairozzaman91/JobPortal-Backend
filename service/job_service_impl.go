@@ -27,6 +27,10 @@ func (s *JobServiceImpl) Count() (int64, error) {
 	return s.repo.Count()
 }
 
+func (s *JobServiceImpl) CountByUserThisMonth(userID uint) (int64, error) {
+	return s.repo.CountByUserThisMonth(userID)
+}
+
 func (s *JobServiceImpl) Get(id int) (*domain.Job, error) {
 	return s.repo.Get(id)
 }

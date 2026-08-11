@@ -17,22 +17,62 @@ func (h *JobHandler) CreatePost(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	userID := uint(claims.Sub)
+
+	// Check active subscription
+	subscription, err := h.subscriptionService.GetActiveByUserID(int(userID))
+
+	// Free user → monthly limit
+	if err != nil || subscription == nil {
+
+		jobCount, err := h.service.CountByUserThisMonth(userID)
+		if err != nil {
+			utils.SendError(
+				w,
+				http.StatusInternalServerError,
+				"Failed to check job limit",
+			)
+			return
+		}
+
+		const freeLimit int64 = 3
+
+		if jobCount >= freeLimit {
+			utils.SendError(
+				w,
+				http.StatusForbidden,
+				"Monthly job posting limit reached",
+			)
+			return
+		}
+	}
+
 	var newJob domain.Job
 
 	if err := json.NewDecoder(r.Body).Decode(&newJob); err != nil {
-		utils.SendError(w, http.StatusBadRequest, "Give me valid json")
+		utils.SendError(
+			w,
+			http.StatusBadRequest,
+			"Give me valid json",
+		)
 		return
 	}
 
-	// Set Owner
-	newJob.PostedBy = uint(claims.Sub)
+	newJob.PostedBy = userID
 
-	// Save Job
 	job, err := h.service.Store(newJob)
 	if err != nil {
-		utils.SendError(w, http.StatusInternalServerError, err.Error())
+		utils.SendError(
+			w,
+			http.StatusInternalServerError,
+			err.Error(),
+		)
 		return
 	}
 
-	utils.SendData(w, job, http.StatusCreated)
+	utils.SendData(
+		w,
+		job,
+		http.StatusCreated,
+	)
 }

@@ -167,6 +167,27 @@ func (r *JobRepositoryImpl) Update(job domain.Job) (domain.Job, error) {
 	return job, nil
 }
 
+
+func (r *JobRepositoryImpl) CountByUserThisMonth(userID uint) (int64, error) {
+
+	query := `
+		SELECT COUNT(*)
+		FROM jobs
+		WHERE posted_by = $1
+		AND created_at >= date_trunc('month', CURRENT_DATE)
+		AND created_at < date_trunc('month', CURRENT_DATE) + INTERVAL '1 month';
+	`
+
+	var count int64
+
+	err := r.db.Get(&count, query, userID)
+	if err != nil {
+		return 0, err
+	}
+
+	return count, nil
+}
+
 func (r *JobRepositoryImpl) Delete(jobID uint) error {
 
 	query := `
