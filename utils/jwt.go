@@ -72,5 +72,5 @@ func CreateJwt(secret string, data Payload) (string, error) {
 
 	token := headerB64 + "." + payloadB64 + "." + signatureB64
 
-	return token,nil
+	return token, nil
 }

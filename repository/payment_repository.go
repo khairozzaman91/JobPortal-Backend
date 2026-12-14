@@ -82,7 +82,6 @@ func (r *paymentRepository) GetByID(id int) (*domain.Payment, error) {
 	return &payment, nil
 }
 
-
 func (r *paymentRepository) GetByTransactionID(txID string) (*domain.Payment, error) {
 	var payment domain.Payment
 

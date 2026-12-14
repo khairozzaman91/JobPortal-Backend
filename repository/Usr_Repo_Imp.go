@@ -2,8 +2,6 @@ package repository
 
 import "github.com/khairozzaman91/JobPortal-Backend/domain"
 
-
-
 func (r *UserRepositoryImpl) GetByEmail(email string) (*domain.User, error) {
 
 	query := `

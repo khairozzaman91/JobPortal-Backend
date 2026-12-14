@@ -60,4 +60,3 @@ func (s *subscriptionService) GetActiveByUserID(
 func (s *subscriptionService) Delete(id int) error {
 	return s.subscriptionRepo.Delete(id)
 }
-

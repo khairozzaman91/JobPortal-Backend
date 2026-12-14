@@ -3,7 +3,6 @@ package jobs
 import (
 	middlewares "github.com/khairozzaman91/JobPortal-Backend/rest/middleware"
 	"github.com/khairozzaman91/JobPortal-Backend/service"
-	
 )
 
 type JobHandler struct {

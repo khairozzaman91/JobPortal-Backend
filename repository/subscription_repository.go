@@ -103,7 +103,6 @@ func (r *subscriptionRepository) GetByUserID(userID int) (*domain.Subscription, 
 	return &subscription, nil
 }
 
-
 func (r *subscriptionRepository) Update(subscription *domain.Subscription) error {
 	query := `
 		UPDATE subscriptions

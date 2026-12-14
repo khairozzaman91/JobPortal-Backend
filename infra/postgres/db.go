@@ -12,17 +12,17 @@ func GetConnectionString(cnf *config.Config) string {
 
 	connString := fmt.Sprintf(
 		"user=%s password=%s host=%s port=%s  dbname=%s",
-	     cnf.DB.User,
-		 cnf.DB.Password,
-		 cnf.DB.Host,
-		 cnf.DB.Port,
-		 cnf.DB.Name,
+		cnf.DB.User,
+		cnf.DB.Password,
+		cnf.DB.Host,
+		cnf.DB.Port,
+		cnf.DB.Name,
 	)
 
-	if !cnf.DB.EnableSSLMODE{
-		connString +=" sslmode=disable"
+	if !cnf.DB.EnableSSLMODE {
+		connString += " sslmode=disable"
 	}
-	
+
 	return connString
 }
 

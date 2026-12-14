@@ -3,7 +3,6 @@ package repository
 import (
 	"github.com/jmoiron/sqlx"
 	"github.com/khairozzaman91/JobPortal-Backend/domain"
-
 )
 
 type PlanRepository interface {

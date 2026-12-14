@@ -16,7 +16,7 @@ type UserRepository interface {
 }
 
 type UserRepositoryImpl struct {
-	db       *sqlx.DB
+	db *sqlx.DB
 }
 
 func NewUserRepository(db *sqlx.DB) UserRepository {

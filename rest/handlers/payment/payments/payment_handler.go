@@ -8,11 +8,10 @@ import (
 	"github.com/khairozzaman91/JobPortal-Backend/domain"
 	middlewares "github.com/khairozzaman91/JobPortal-Backend/rest/middleware"
 	"github.com/khairozzaman91/JobPortal-Backend/service"
-	
 )
 
 type PaymentHandler struct {
-	service service.PaymentService
+	service    service.PaymentService
 	middleware *middlewares.AuthMiddleware
 }
 
@@ -26,6 +25,7 @@ func NewPaymentHandler(
 		middleware: authMiddleware,
 	}
 }
+
 // Initialize Payment
 func (h *PaymentHandler) Initialize(w http.ResponseWriter, r *http.Request) {
 

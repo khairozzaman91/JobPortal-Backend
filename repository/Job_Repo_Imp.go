@@ -53,7 +53,7 @@ func (r *JobRepositoryImpl) Store(job domain.Job) (domain.Job, error) {
 
 func (r *JobRepositoryImpl) List(page, limit int64) ([]*domain.Job, error) {
 
-	offset := ((page - 1) * limit + 1)
+	offset := ((page-1)*limit + 1)
 
 	query := `
 		SELECT
@@ -166,7 +166,6 @@ func (r *JobRepositoryImpl) Update(job domain.Job) (domain.Job, error) {
 
 	return job, nil
 }
-
 
 func (r *JobRepositoryImpl) CountByUserThisMonth(userID uint) (int64, error) {
 
