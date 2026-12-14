@@ -1,4 +1,3 @@
-
 package jobs
 
 import (
@@ -34,7 +33,7 @@ func TestCreatePost_Unauthorized(t *testing.T) {
 
 func TestCreatePost_InvalidJSON(t *testing.T) {
 	handler := &JobHandler{
-		service: nil,
+		service:             nil,
 		subscriptionService: nil,
 	}
 
