@@ -416,11 +416,27 @@ Docker images are published to Docker Hub only after the required CI job succeed
 - `.env` is excluded from version control.
 - Docker Hub credentials are stored as GitHub Actions repository secrets.
 
+
+## Testing
+
+The project includes 6 test cases across three layers:
+
+- **Service Unit Tests:** Tests service operations using a mock repository.
+- **Repository Unit Tests:** Tests database operations using `go-sqlmock`.
+- **Handler Tests:** Tests HTTP handler responses using `net/http/httptest`.
+
+Run all tests:
+
+```bash
+go test ./... -v
+```
+
 ## Future Improvements
 
 - Expand unit and integration test coverage.
 - Improve automated testing and validation.
 - Further strengthen application reliability and security.
+
 
 ## License
 
