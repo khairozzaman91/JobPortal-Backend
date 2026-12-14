@@ -70,7 +70,7 @@ func CreateJwt(secret string, data Payload) (string, error) {
 	signature := h.Sum(nil)
 	signatureB64 := Base64UrlEncode(signature)
 
-	token := signingInput + "." + signatureB64
+	token := headerB64 + "." + payloadB64 + "." + signatureB64
 
-	return token, nil
+	return token,nil
 }

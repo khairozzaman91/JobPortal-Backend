@@ -40,8 +40,8 @@ type Config struct {
 func load() {
 
 	err := godotenv.Load()
-	if err != nil {
-		log.Fatal("Error loading .env file")
+	if err != nil && !os.IsNotExist(err) {
+		log.Fatal("Error loading .env file:", err)
 	}
 
 	// Service
@@ -72,27 +72,27 @@ func load() {
 	}
 
 	// Database
-	dbHost := os.Getenv("HOST")
+	dbHost := os.Getenv("DB_HOST")
 	if dbHost == "" {
 		log.Fatal("DB Host is required")
 	}
 
-	dbPort := os.Getenv("PORT")
+	dbPort := os.Getenv("DB_PORT")
 	if dbPort == "" {
 		log.Fatal("DB Port is required")
 	}
 
-	dbName := os.Getenv("NAME")
+	dbName := os.Getenv("DB_NAME")
 	if dbName == "" {
 		log.Fatal("DB Name is required")
 	}
 
-	dbUser := os.Getenv("USER")
+	dbUser := os.Getenv("DB_USER")
 	if dbUser == "" {
 		log.Fatal("DB User is required")
 	}
 
-	dbPass := os.Getenv("PASSWORD")
+	dbPass := os.Getenv("DB_PASSWORD")
 	if dbPass == "" {
 		log.Fatal("DB Password is required")
 	}
